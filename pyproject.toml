@@ -1,0 +1,22 @@
+[project]
+name = "harpocrates"
+version = "0.1.0"
+description = "Local real-time voice, meeting, and video transcriber to Obsidian Markdown notes"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "faster-whisper>=1.1.0",
+    "httpx>=0.27.0",
+    "numpy>=1.26.0",
+    "nvidia-cublas-cu12>=12.9.3.13",
+]
+
+[project.scripts]
+harpocrates = "harpocrates.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/harpocrates"]
